@@ -6,7 +6,7 @@ h1{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.15;margin:
 .o{display:flex;flex-wrap:wrap;gap:0 20px}.o label{display:inline-flex;align-items:center;gap:8px;min-height:44px}input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:#19243d;flex:none}
 textarea,input[type=email]{font:inherit;width:100%;padding:11px 14px;border:1px solid #8a93a3;border-radius:8px;background:#fff;color:inherit;margin:4px 0 14px}
 button{font:inherit;font-weight:500;font-size:15px;min-height:44px;padding:9px 18px;border:1px solid #cdd3dc;border-radius:8px;background:#fff;color:#18212b;cursor:pointer}.b{background:#19243d;border-color:#19243d;color:#fff}button:disabled{opacity:.55}.r{display:flex;flex-wrap:wrap;gap:12px}:focus-visible{outline:3px solid #C77F1A;outline-offset:2px}#e{color:#842d26;font-weight:600}.h{position:absolute;left:-9999px}</style></head><body><div id="w">
-<form id="f" novalidate><h1>Votre avis en une minute</h1><p class="m">Seules vos réponses ci-dessous nous sont envoyées. Votre fichier reste sur votre ordinateur.</p><div id="q"></div>
+<form id="f" novalidate><h1>Votre avis en une minute</h1><p class="m">Seules vos réponses ci-dessous nous sont envoyées, par Formspree (États-Unis). Elles servent à améliorer Chofl. Votre fichier reste sur votre ordinateur. Vos droits : chofl.com/confidentialite</p><div id="q"></div>
 <label class="l" for="t">Qu'est-ce qui est faux, ou qui manque ?</label><textarea id="t" rows="2" maxlength="3000" placeholder="Merci de ne citer aucun salarié"></textarea>
 <label class="l" for="m">Votre e-mail <span style="font-weight:400">(facultatif, pour vous répondre)</span></label><input type="email" id="m" autocomplete="email">
 <div class="h" aria-hidden="true"><input id="g" tabindex="-1" autocomplete="off"></div>
@@ -25,7 +25,7 @@ Q.forEach((q,i)=>{const v=document.querySelector(`[name=q${i}]:checked`);if(v)b[
 if(!Object.keys(b).length)return err("Répondez à au moins une question.");if(m&&!$("m").checkValidity())return err("Vérifiez votre adresse e-mail.");
 if(m)b.email=m;b["Testé avec"]=D.real?"ses propres données":"l'exemple Novéa";if(D.real&&$("n").checked)b["En premier / à garder en tête / rien"]=D.n.join(" / ");b._subject="Avis sur Chofl";if($("g").value)b._gotcha=$("g").value;
 $("s").disabled=true;$("s").textContent="Envoi…";
-try{const r=await fetch(URL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(b)});if(!r.ok)throw 0;$("f").hidden=true;$("ok").hidden=false;$("ok").firstChild.focus()}
+try{const r=await fetch(URL,{method:"POST",credentials:"omit",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(b)});if(!r.ok)throw 0;$("f").hidden=true;$("ok").hidden=false;$("ok").firstChild.focus()}
 catch{err(navigator.onLine?"L'envoi n'a pas abouti. Réessayez, ou écrivez à lucas@chofl.com.":"Vous êtes hors ligne. Réactivez le wifi, puis réessayez.")}finally{$("s").disabled=false;$("s").textContent="Envoyer"}};
 document.querySelectorAll(".x").forEach(b=>b.onclick=()=>{send("fermer");if(!$("ok").hidden)setTimeout(()=>{$("f").reset();$("f").hidden=false;$("ok").hidden=true},300)});
 new ResizeObserver(()=>send({h:$("w").offsetHeight})).observe($("w"));send("pret");
