@@ -1,5 +1,14 @@
 {
   "cleanUrls": true,
+  "headers": [
+    {
+      "source": "/avis",
+      "headers": [
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Content-Security-Policy", "value": "frame-ancestors 'self'" }
+      ]
+    }
+  ],
   "redirects": [
     { "source": "/fr", "destination": "/", "permanent": false },
     { "source": "/fr/index", "destination": "/", "permanent": false },
